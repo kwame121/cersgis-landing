@@ -1,0 +1,55 @@
+name: Sync legacy CMS from VPS
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-legacy
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup SSH key
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s' "$CERSGIS_SSH_KEY" > ~/.ssh/cersgis.pem
+          chmod 600 ~/.ssh/cersgis.pem
+          ssh-keyscan -H 35.167.193.20 >> ~/.ssh/known_hosts
+        env:
+          CERSGIS_SSH_KEY: ${{ secrets.CERSGIS_SSH_KEY }}
+
+      - name: Pull legacy export and media from VPS
+        env:
+          CERSGIS_SSH_KEY: ~/.ssh/cersgis.pem
+          CERSGIS_REMOTE_PYTHON: /home/ubuntu/Env/Django/bin/python2.7
+        run: bash scripts/pull-legacy-content.sh
+
+      - name: Copy media into public for Next.js
+        run: pnpm run sync:legacy
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add imports/legacy/published.json public/legacy-media/
+          if git diff --staged --quiet; then
+            echo "No CMS changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: sync legacy CMS from VPS"
+          git push

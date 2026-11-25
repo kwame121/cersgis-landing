@@ -1,0 +1,12 @@
+.DS_Store
+.pnpm-store/
+node_modules/
+.next/
+tsconfig.tsbuildinfo
+__pycache__/
+*.pem
+
+# Legacy pull scratch (published.json + public/legacy-media are committed for Vercel)
+imports/legacy/media/
+imports/legacy/*.partial
+imports/legacy/media-files.nul
