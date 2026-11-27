@@ -12,7 +12,7 @@ export function HeroContentMotion() {
     return (
       <div className="page-width relative flex min-h-[680px] flex-col justify-end pb-16 pt-36 md:min-h-[800px] md:pb-20 lg:min-h-screen">
         <div className="max-w-[940px]">
-          <p className="mb-28 max-w-[350px] text-lg font-semibold leading-snug sm:max-w-[400px] md:mb-12">
+          <p className="mb-28 max-w-[350px] text-lg font-semibold leading-snug sm:max-w-[400px] md:mb-12 font-mono">
             Center for Remote Sensing and Geographic Information Services
           </p>
           <h1 className="max-w-[850px] text-[clamp(3.25rem,6vw,7.5rem)] font-semibold leading-[.98] tracking-[-.055em]">
@@ -35,7 +35,7 @@ export function HeroContentMotion() {
   return (
     <div className="page-width relative flex min-h-[680px] flex-col justify-end pb-16 pt-36 md:min-h-[800px] md:pb-20 lg:min-h-screen">
       <div className="max-w-[940px]">
-        <p className="mb-28 max-w-[350px] text-lg font-semibold leading-snug sm:max-w-[400px] md:mb-12">
+        <p className="mb-28 max-w-[350px] text-lg font-medium leading-snug sm:max-w-[400px] md:mb-12">
           Center for Remote Sensing and Geographic Information Services
         </p>
         <h1 className="max-w-[850px] text-[clamp(3.25rem,6vw,7.5rem)] font-semibold leading-[.98] tracking-[-.055em]">

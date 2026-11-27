@@ -17,11 +17,11 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: 'Satellite view of the Shebelle River valley, Ethiopia',
   },
   {
-    src: '/media/hero-yakushima-japan.jpg',
-    alt: 'Satellite view of Yakushima Island, Japan',
+    src: '/media/hero-agricultural-canada.jpg',
+    alt: 'Satellite view of agricultural fields in Canada',
   },
   {
-    src: '/media/hero-metop-satellite.webp',
-    alt: 'MetOp Second Generation satellite above Earth',
+    src: '/media/hero-earth-orbit.jpg',
+    alt: 'View of Earth from orbit with spacecraft solar panels',
   },
 ];
