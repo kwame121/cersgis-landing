@@ -4,7 +4,16 @@ set -euo pipefail
 umask 077
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ssh_key="${CERSGIS_SSH_KEY:-$HOME/.ssh/CERSGIS-BACKUP-2.pem}"
+ssh_key="${CERSGIS_SSH_KEY_PATH:-${CERSGIS_SSH_KEY:-$HOME/.ssh/CERSGIS-BACKUP-2.pem}}"
+if [[ "$ssh_key" == '~'* ]]; then
+  ssh_key="${HOME}${ssh_key:1}"
+fi
+case $ssh_key in
+  "~/"*) ssh_key="$HOME/${ssh_key:2}" ;;
+esac
+if [[ "$ssh_key" == ~/* ]]; then
+  ssh_key="${ssh_key/#\~/$HOME}"
+fi
 remote_python="${CERSGIS_REMOTE_PYTHON:-}"
 remote_host="ubuntu@35.167.193.20"
 output_dir="$repo_dir/imports/legacy"

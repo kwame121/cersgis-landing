@@ -26,18 +26,23 @@ jobs:
 
       - name: Setup SSH key
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s' "$CERSGIS_SSH_KEY" > ~/.ssh/cersgis.pem
-          chmod 600 ~/.ssh/cersgis.pem
-          ssh-keyscan -H 35.167.193.20 >> ~/.ssh/known_hosts
+          if [[ -z "${CERSGIS_SSH_KEY:-}" ]]; then
+            echo "Add repository secret CERSGIS_SSH_KEY (VPS PEM contents)." >&2
+            exit 1
+          fi
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s' "$CERSGIS_SSH_KEY" > "$HOME/.ssh/cersgis.pem"
+          chmod 600 "$HOME/.ssh/cersgis.pem"
+          ssh-keyscan -H 35.167.193.20 >> "$HOME/.ssh/known_hosts"
         env:
           CERSGIS_SSH_KEY: ${{ secrets.CERSGIS_SSH_KEY }}
 
       - name: Pull legacy export and media from VPS
         env:
-          CERSGIS_SSH_KEY: ~/.ssh/cersgis.pem
           CERSGIS_REMOTE_PYTHON: /home/ubuntu/Env/Django/bin/python2.7
-        run: bash scripts/pull-legacy-content.sh
+        run: |
+          export CERSGIS_SSH_KEY="$HOME/.ssh/cersgis.pem"
+          bash scripts/pull-legacy-content.sh
 
       - name: Copy media into public for Next.js
         run: pnpm run sync:legacy
