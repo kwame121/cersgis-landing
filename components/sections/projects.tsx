@@ -78,7 +78,7 @@ export function Projects() {
       <Reveal className="page-width mt-8 flex justify-end gap-6" direction="none">
         <Link href="/projects" className="outline-link">
           All projects
-        </Link>
+        </Link> 
       </Reveal>
     </section>
   );

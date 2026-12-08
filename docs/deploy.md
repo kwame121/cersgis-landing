@@ -26,9 +26,8 @@ location ^~ /static/ {
 }
 
 location / {
-    proxy_pass https://YOUR_PROJECT.vercel.app;
-    proxy_ssl_server_name on;
-    proxy_set_header Host YOUR_PROJECT.vercel.app;
+    proxy_pass http://127.0.0.1:8743;
+    proxy_set_header Host cersgis-landing-two.vercel.app;
     proxy_set_header X-Forwarded-Host $host;
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_set_header X-Real-IP $remote_addr;
@@ -37,7 +36,22 @@ location / {
 }
 ```
 
-Test with `sudo nginx -t` before `sudo systemctl reload nginx`.
+Test with `sudo nginx -t` before `sudo service nginx reload`.
+
+On Ubuntu 14.04 / nginx 1.4.6, upstream HTTPS to Vercel needs a local TLS-capable forwarder. Use the **threaded** Python proxy (`scripts/vercel_cersgis_proxy.py`) on `127.0.0.1:8743`. A single-threaded proxy will hang the site under normal browser parallel asset loads.
+
+Install on the VPS:
+
+```bash
+install -m 755 scripts/vercel_cersgis_proxy.py /home/ubuntu/bin/vercel_cersgis_proxy.py
+sudo cp scripts/vercel-cersgis-proxy.upstart.conf /etc/init/vercel-cersgis-proxy.conf
+sudo initctl reload-configuration
+sudo initctl restart vercel-cersgis-proxy
+```
+
+Upstart job name: `vercel-cersgis-proxy`. nginx proxies to that port with `Host: cersgis-landing-two.vercel.app`.
+
+Rollback: restore `/etc/nginx/sites-available/cersgis.org.bak.20261127-before-vercel` and reload nginx; `sudo initctl stop vercel-cersgis-proxy`.
 
 ## Local refresh
 

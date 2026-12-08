@@ -6,7 +6,7 @@ import { StaggerContainer, StaggerItem } from '@/components/motion/stagger';
 
 export function PartnerLogos() {
   const partners = [
-    { name: 'USAID', src: '/e8f48ecab0862a0c96d7faa905ddb201%201.png', width: 208, height: 62 },
+    { name: 'SERVIR', src: '/media/partner-servir.png', width: 300, height: 66 },
     { name: 'University of Ghana', src: '/idQSq9xWsm_logos%201.png', width: 72, height: 87 },
     { name: 'UNDP', src: '/b16276b73d96212dcd25fa8037318566%201.png', width: 111, height: 170 },
     { name: 'World Bank', src: '/1bb1cff0139eec6b2313ee6a93887373%201.png', width: 220, height: 165 },
