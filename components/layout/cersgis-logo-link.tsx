@@ -19,7 +19,7 @@ type CersgisLogoLinkProps = {
 export function CersgisLogoLink({
   className,
   imageClassName = 'h-9 w-9 shrink-0 object-cover object-top sm:h-10 sm:w-10 md:h-11 md:w-11 rounded-md',
-  textClassName = 'truncate text-base font-semibold tracking-[-.04em] sm:text-lg md:text-xl',
+  textClassName = 'truncate text-base font-semibold  sm:text-lg md:text-lg',
   showWordmark = true,
   priority = false,
 }: CersgisLogoLinkProps) {
