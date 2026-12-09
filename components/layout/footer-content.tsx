@@ -1,9 +1,15 @@
+import { CersgisLogoLink } from '@/components/layout/cersgis-logo-link';
+
 export function FooterContent() {
   return (
     <div className="page-width py-16 md:py-24">
       <div className="grid gap-12 md:grid-cols-2">
         <div>
-          <h4 className="mb-4 text-xl font-semibold">CERSGIS</h4>
+          <CersgisLogoLink
+            className="mb-4 inline-flex items-center"
+            imageClassName="h-12 w-12 object-cover object-top md:h-14 md:w-14"
+            textClassName="text-xl font-semibold text-neutral-900"
+          />
           <p className="text-sm leading-relaxed text-neutral-600">
             Center for Remote Sensing and Geographic<br />
             Information Services

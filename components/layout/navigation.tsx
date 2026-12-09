@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { CersgisLogoLink } from '@/components/layout/cersgis-logo-link';
 import { getTeamMembers } from '@/lib/legacy/load';
 
 type NavigationProps = {
@@ -20,9 +21,7 @@ export function Navigation({ variant = 'dark' }: NavigationProps) {
       }
     >
       <div className="page-width flex min-h-20 items-center justify-between gap-6">
-        <Link href="/" className="text-xl font-semibold tracking-[-.04em]">
-          CERSGIS
-        </Link>
+        <CersgisLogoLink />
         <div className="hidden items-center gap-6 text-sm md:flex lg:gap-10">
           <Link href="/#home" className="nav-link">
             Home

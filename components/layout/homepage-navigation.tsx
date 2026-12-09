@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+
+import { CersgisLogoLink } from '@/components/layout/cersgis-logo-link';
 import { useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 
@@ -46,9 +48,7 @@ export function HomepageNavigation({ showTeam }: HomepageNavigationProps) {
       className={`fixed inset-x-0 top-0 z-[100] border-b ${shellClass} ${transition}`}
     >
       <div className="page-width flex min-h-20 items-center justify-between gap-6">
-        <Link href="/" className="text-xl font-semibold tracking-[-.04em]">
-          CERSGIS
-        </Link>
+        <CersgisLogoLink priority />
         <div className="hidden items-center gap-6 text-sm md:flex lg:gap-10">
           <Link href="/#home" className="nav-link">
             Home
