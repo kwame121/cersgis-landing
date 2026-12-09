@@ -55,7 +55,7 @@ export function HeroSlideshow({ className = '' }: HeroSlideshowProps) {
   }
 
   return (
-    <div className={`relative h-full w-full overflow-hidden bg-neutral-950 ${className}`}>
+    <div className={`relative h-full w-full overflow-x-clip overflow-y-hidden bg-neutral-950 ${className}`}>
       {HERO_SLIDES.map((item, i) => {
         const active = i === index;
         return (
@@ -68,7 +68,7 @@ export function HeroSlideshow({ className = '' }: HeroSlideshowProps) {
             {active ? (
               <div
                 key={`zoom-${index}`}
-                className="hero-slide-ken-burns absolute -inset-[1%] transform-gpu backface-hidden"
+                className="hero-slide-ken-burns absolute inset-0 transform-gpu backface-hidden md:-inset-[1%]"
                 style={{ '--hero-zoom-duration': `${ZOOM_DURATION_S}s` } as CSSProperties}
               >
                 <Image
@@ -81,7 +81,7 @@ export function HeroSlideshow({ className = '' }: HeroSlideshowProps) {
                 />
               </div>
             ) : (
-              <div className="absolute -inset-[12%] scale-[1.08] transform-gpu backface-hidden">
+              <div className="absolute inset-0 scale-[1.02] transform-gpu backface-hidden md:-inset-[12%] md:scale-[1.08]">
                 <Image src={item.src} alt="" fill sizes="100vw" className="object-cover object-center" aria-hidden />
               </div>
             )}

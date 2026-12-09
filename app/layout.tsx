@@ -8,6 +8,8 @@ import './globals.css'
 export const metadata = rootMetadata
 
 export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
   colorScheme: 'light',
   themeColor: '#ffffff',
 }

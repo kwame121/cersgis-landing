@@ -168,8 +168,16 @@
   }
 }
 
-html { scroll-behavior: smooth; }
-body { color: #141414; background: #fff; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+body {
+  color: #141414;
+  background: #fff;
+  overflow-x: clip;
+  max-width: 100%;
+}
 
 .page-width { width: min(100% - 3rem, 1700px); margin-inline: auto; }
 .page-gutter { padding-inline: max(1.5rem, calc((100vw - 1700px) / 2)); }
@@ -235,5 +243,12 @@ body { color: #141414; background: #fff; }
   .hero-slide-ken-burns {
     animation: none;
     transform: scale(1.08);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-slide-ken-burns {
+    animation: none;
+    transform: none;
   }
 }

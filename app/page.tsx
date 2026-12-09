@@ -25,7 +25,7 @@ export default function Page() {
   return (
     <>
       <HomepageNavigation showTeam={getTeamMembers().length > 0} />
-      <main className="relative z-0 min-h-screen bg-white">
+      <main className="relative z-0 min-h-screen overflow-x-clip bg-white">
         <Hero />
         <Story />
         <Projects />

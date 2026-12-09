@@ -39,7 +39,7 @@ export function HeroParallaxBackground({ children, sectionId = 'home' }: HeroPar
       ) : (
         <>
           <motion.div
-            className="absolute -inset-[8%] z-0 transform-gpu backface-hidden"
+            className="absolute inset-0 z-0 transform-gpu backface-hidden md:-inset-[8%]"
             style={{ y }}
           >
             <HeroSlideshow className="h-full w-full" />

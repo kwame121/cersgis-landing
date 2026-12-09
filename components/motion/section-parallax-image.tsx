@@ -35,7 +35,10 @@ export function SectionParallaxImage({
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div className="absolute inset-[-12%] will-change-transform" style={{ y }}>
+      <motion.div
+        className="absolute inset-0 will-change-transform md:inset-[-12%]"
+        style={{ y }}
+      >
         <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
       </motion.div>
     </div>
