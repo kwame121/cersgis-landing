@@ -179,6 +179,11 @@ body { color: #141414; background: #fff; }
   border: 1px solid #222; color: #181818; font-size: .875rem;
   transition: background-color .2s, color .2s;
 }
+/* Nav contact: .outline-link display wins over Tailwind `hidden` without this */
+.outline-link.nav-desktop-only { display: none; }
+@media (min-width: 768px) {
+  .outline-link.nav-desktop-only { display: inline-flex; }
+}
 .outline-link:hover { background: #181818; color: #fff; }
 .outline-link-light { border-color: rgba(255,255,255,.85); color: #fff; }
 .outline-link-light:hover { background: #fff; color: #172719; }

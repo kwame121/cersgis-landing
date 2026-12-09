@@ -12,9 +12,9 @@ type CersgisLogoLinkProps = {
 };
 
 export function CersgisLogoLink({
-  className = 'inline-flex shrink-0 items-center gap-2.5',
-  imageClassName = 'h-10 w-10 object-cover object-top md:h-11 md:w-11 rounded-md',
-  textClassName = 'text-xl font-semibold tracking-[-.04em]',
+  className = 'inline-flex min-w-0 shrink items-center gap-2',
+  imageClassName = 'h-9 w-9 shrink-0 object-cover object-top sm:h-10 sm:w-10 md:h-11 md:w-11 rounded-md',
+  textClassName = 'truncate text-base font-semibold tracking-[-.04em] sm:text-lg md:text-xl',
   showWordmark = true,
   priority = false,
 }: CersgisLogoLinkProps) {
