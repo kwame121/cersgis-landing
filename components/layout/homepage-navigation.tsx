@@ -50,7 +50,7 @@ export function HomepageNavigation({ showTeam }: HomepageNavigationProps) {
       className={`fixed inset-x-0 top-0 z-[100] border-b ${shellClass} ${transition}`}
     >
       <div className="page-width flex min-h-20 items-center justify-between gap-3">
-        <CersgisLogoLink priority className="min-w-0 flex-1" />
+        <CersgisLogoLink priority className="flex-1" />
         <div className="hidden items-center gap-6 text-sm md:flex lg:gap-10">
           <Link href="/#home" className="nav-link">
             Home

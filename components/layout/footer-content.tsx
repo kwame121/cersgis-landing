@@ -6,9 +6,9 @@ export function FooterContent() {
       <div className="grid gap-12 md:grid-cols-2">
         <div>
           <CersgisLogoLink
-            className="mb-4 inline-flex items-center"
+            className="mb-4 inline-flex items-center gap-3"
             imageClassName="h-12 w-12 object-cover object-top md:h-14 md:w-14"
-            textClassName="text-xl font-semibold text-neutral-900"
+            textClassName="text-lg font-semibold text-neutral-900"
           />
           <p className="text-sm leading-relaxed text-neutral-600">
             Center for Remote Sensing and Geographic<br />

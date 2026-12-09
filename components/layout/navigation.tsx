@@ -23,7 +23,7 @@ export function Navigation({ variant = 'dark' }: NavigationProps) {
       }
     >
       <div className="page-width flex min-h-20 items-center justify-between gap-3">
-        <CersgisLogoLink className="min-w-0 flex-1" />
+        <CersgisLogoLink className="gap-1" />
         <div className="hidden items-center gap-6 text-sm md:flex lg:gap-10">
           <Link href="/#home" className="nav-link">
             Home
