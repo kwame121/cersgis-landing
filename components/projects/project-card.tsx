@@ -28,7 +28,7 @@ export function ProjectCard({
 
   const inner = (
     <article className="relative isolate min-h-[360px] overflow-hidden bg-neutral-800 text-white md:min-h-[480px] lg:min-h-[590px]">
-      <Image src={image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="-z-20 object-cover" />
+      <Image src={image} alt={title} fill sizes="(max-width: 768px) 100vw, 33vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/15 via-transparent to-black/70" />
       <div className="flex h-full min-h-[360px] flex-col justify-between p-7 md:min-h-[480px] lg:min-h-[590px] lg:p-10">
         <p className="text-right text-xs md:text-sm">{period}</p>

@@ -4,16 +4,19 @@ import { ContentPage } from '@/components/layout/content-page';
 import { getTeamMembers } from '@/lib/legacy/load';
 import { legacyMediaExists, legacyMediaUrl } from '@/lib/legacy/media';
 
-export const metadata = {
-  title: 'Team | CERSGIS',
-  description: 'People at CERSGIS.',
-};
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Team',
+  description: 'Researchers and staff at the Centre for Remote Sensing and Geographic Information Services.',
+  path: '/team',
+});
 
 export default function TeamPage() {
   const members = getTeamMembers();
 
   return (
-    <ContentPage title="Team">
+    <ContentPage title="Team" currentPath="/team">
       {members.length === 0 ? (
         <p className="text-neutral-600">No published team profiles yet.</p>
       ) : (
@@ -27,7 +30,7 @@ export default function TeamPage() {
               <li key={member.id}>
                 {image ? (
                   <div className="relative mb-4 aspect-square overflow-hidden bg-neutral-100">
-                    <Image src={image} alt="" fill sizes="33vw" className="object-cover" />
+                    <Image src={image} alt={member.fields.name} fill sizes="33vw" className="object-cover" />
                   </div>
                 ) : null}
                 <h2 className="text-lg font-semibold">{member.fields.name}</h2>

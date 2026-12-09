@@ -6,16 +6,19 @@ import { formatDisplayDate, getProjects, recordSlug } from '@/lib/legacy/load';
 import { curatedPlatformUrl } from '@/lib/legacy/link-curation';
 import { legacyMediaUrl } from '@/lib/legacy/media';
 
-export const metadata = {
-  title: 'Projects | CERSGIS',
-  description: 'Project catalog from CERSGIS.',
-};
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Projects',
+  description: 'Remote sensing and GIS projects delivered by CERSGIS in Ghana and across West Africa.',
+  path: '/projects',
+});
 
 export default function ProjectsIndexPage() {
   const projects = getProjects();
 
   return (
-    <ContentPage title="Projects">
+    <ContentPage title="Projects" currentPath="/projects">
       <ul className="grid gap-12 md:grid-cols-2">
         {projects.map((row) => {
           const slug = recordSlug(row.id, row.fields.title);
@@ -27,7 +30,13 @@ export default function ProjectsIndexPage() {
             <li key={row.id} className="flex flex-col border-t border-neutral-200 pt-8">
               {image ? (
                 <Link href={`/projects/${slug}`} className="relative mb-6 aspect-[16/10] overflow-hidden bg-neutral-100">
-                  <Image src={image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                  <Image
+                    src={image}
+                    alt={row.fields.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
                 </Link>
               ) : null}
               {period ? <p className="text-xs text-neutral-500">{period}</p> : null}

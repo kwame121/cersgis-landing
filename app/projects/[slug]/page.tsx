@@ -12,6 +12,7 @@ import {
 } from '@/lib/legacy/load';
 import { curatedPlatformUrl } from '@/lib/legacy/link-curation';
 import { legacyMediaUrl } from '@/lib/legacy/media';
+import { metaDescription, pageMetadata } from '@/lib/seo';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -25,12 +26,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const row = getProjectBySlug(slug);
   if (!row) {
-    return { title: 'Projects | CERSGIS' };
+    return pageMetadata({ title: 'Projects', path: '/projects' });
   }
-  return {
-    title: `${row.fields.title} | CERSGIS`,
-    description: row.fields.project_description.slice(0, 160),
-  };
+  const image = legacyMediaUrl(row.fields.image);
+  return pageMetadata({
+    title: row.fields.title,
+    description: metaDescription(row.fields.project_description),
+    path: `/projects/${slug}`,
+    images: image ? [{ url: image, alt: row.fields.title }] : undefined,
+  });
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
@@ -44,8 +48,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const period = formatDisplayDate(row.fields.project_date ?? row.fields.system_date);
   const ext = curatedPlatformUrl(row.fields.application_link);
 
+  const path = `/projects/${slug}`;
+
   return (
-    <ContentPage title={row.fields.title}>
+    <ContentPage
+      title={row.fields.title}
+      parents={[{ label: 'Projects', href: '/projects' }]}
+      currentPath={path}
+    >
       {period ? <p className="mt-4 text-sm text-neutral-500">{period}</p> : null}
       <dl className="mt-4 grid gap-2 text-sm text-neutral-600 md:grid-cols-2 md:gap-x-8">
         <div>
@@ -71,7 +81,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       ) : null}
       {image ? (
         <div className="relative mt-10 aspect-[16/9] w-full max-w-4xl overflow-hidden bg-neutral-100">
-          <Image src={image} alt="" fill sizes="(max-width: 1024px) 100vw, 896px" className="object-cover" />
+          <Image
+            src={image}
+            alt={row.fields.title}
+            fill
+            sizes="(max-width: 1024px) 100vw, 896px"
+            className="object-cover"
+          />
         </div>
       ) : null}
       <LegacyProse html={row.fields.project_description} />

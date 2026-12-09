@@ -1,11 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
-import type { Metadata, Viewport } from 'next'
+import type { Viewport } from 'next'
+
+import { OrganizationJsonLd } from '@/components/seo/organization-json-ld'
+import { rootMetadata } from '@/lib/seo'
 import './globals.css'
 
-export const metadata: Metadata = {
-  title: 'CERSGIS | Intelligence for a sustainable future',
-  description: 'Geospatial intelligence, remote sensing, and decision support from CERSGIS at the University of Ghana.',
-}
+export const metadata = rootMetadata
 
 export const viewport: Viewport = {
   colorScheme: 'light',
@@ -20,6 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-sans antialiased">
+        <OrganizationJsonLd />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

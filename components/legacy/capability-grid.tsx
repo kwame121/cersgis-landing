@@ -15,7 +15,13 @@ export function CapabilityGrid({ items }: { items: LegacyRecord<LegacyCapability
           <li key={row.id} className="border-t border-neutral-200 pt-6">
             {image ? (
               <div className="relative mb-5 aspect-[16/10] overflow-hidden bg-neutral-100">
-                <Image src={image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                <Image
+                  src={image}
+                  alt={row.fields.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
               </div>
             ) : null}
             <h2 className="text-xl font-semibold md:text-2xl">{row.fields.title}</h2>

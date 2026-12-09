@@ -3,10 +3,13 @@ import Link from 'next/link';
 import { ContentPage } from '@/components/layout/content-page';
 import { getGisGps, getHomeServices, getRemoteSensing, getRemoteSensingIntro } from '@/lib/legacy/load';
 
-export const metadata = {
-  title: 'Services | CERSGIS',
-  description: 'Remote sensing, GIS, and related services from CERSGIS.',
-};
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Services',
+  description: 'Remote sensing, GIS, GPS, and decision-support services from CERSGIS.',
+  path: '/services',
+});
 
 export default function ServicesHubPage() {
   const intro = getRemoteSensingIntro();
@@ -17,7 +20,7 @@ export default function ServicesHubPage() {
   ];
 
   return (
-    <ContentPage title="Services">
+    <ContentPage title="Services" currentPath="/services">
       {intro ? <p className="max-w-3xl text-base leading-relaxed text-neutral-700 md:text-lg">{intro}</p> : null}
       <ul className="mt-12 grid gap-6 md:grid-cols-3">
         {sections.map((section) => (

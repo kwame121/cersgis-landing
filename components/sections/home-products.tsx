@@ -34,7 +34,7 @@ export function HomeProducts() {
                   <div className="group relative mb-5 aspect-[16/10] overflow-hidden bg-neutral-100">
                     <Image
                       src={image}
-                      alt=""
+                      alt={row.fields.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition duration-500 ease-out group-hover:scale-[1.03]"

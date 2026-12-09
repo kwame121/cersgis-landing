@@ -2,14 +2,17 @@ import { ContentPage } from '@/components/layout/content-page';
 import { CapabilityGrid } from '@/components/legacy/capability-grid';
 import { getRemoteSensing } from '@/lib/legacy/load';
 
-export const metadata = {
-  title: 'Remote sensing | CERSGIS',
-  description: 'Remote sensing services from CERSGIS.',
-};
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Remote sensing',
+  description: 'Satellite imagery, land monitoring, and remote sensing analysis from CERSGIS.',
+  path: '/services/remote-sensing',
+});
 
 export default function RemoteSensingPage() {
   return (
-    <ContentPage title="Remote sensing">
+    <ContentPage title="Remote sensing" parents={[{ label: 'Services', href: '/services' }]} currentPath="/services/remote-sensing">
       <CapabilityGrid items={getRemoteSensing()} />
     </ContentPage>
   );

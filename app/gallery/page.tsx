@@ -4,10 +4,13 @@ import { ContentPage } from '@/components/layout/content-page';
 import { getGalleryItems } from '@/lib/legacy/load';
 import { legacyMediaUrl } from '@/lib/legacy/media';
 
-export const metadata = {
-  title: 'Gallery | CERSGIS',
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Gallery',
   description: 'Field work, trainings, and events from CERSGIS.',
-};
+  path: '/gallery',
+});
 
 const TAG_LABELS: Record<string, string> = {
   Trainings_and_Workshops: 'Trainings & workshops',
@@ -19,7 +22,7 @@ export default function GalleryPage() {
   const items = getGalleryItems();
 
   return (
-    <ContentPage title="Gallery">
+    <ContentPage title="Gallery" currentPath="/gallery">
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => {
           const src = legacyMediaUrl(item.fields.image);
@@ -30,7 +33,13 @@ export default function GalleryPage() {
           return (
             <figure key={item.id} className="flex flex-col">
               <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-                <Image src={src} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
+                <Image
+                  src={src}
+                  alt={item.fields.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="object-cover"
+                />
               </div>
               <figcaption className="mt-3">
                 <p className="text-xs uppercase tracking-wide text-neutral-500">{tag}</p>

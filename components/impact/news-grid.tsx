@@ -26,7 +26,7 @@ export function NewsGrid({ articles }: NewsGridProps) {
               <div className="relative aspect-[1.08] overflow-hidden bg-neutral-200">
                 <Image
                   src={article.image}
-                  alt=""
+                  alt={article.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition duration-500 ease-out group-hover:scale-[1.03]"

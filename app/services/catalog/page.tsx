@@ -1,16 +1,19 @@
 import { ContentPage } from '@/components/layout/content-page';
 import { getHomeServices } from '@/lib/legacy/load';
 
-export const metadata = {
-  title: 'Service catalog | CERSGIS',
-  description: 'Published CERSGIS service areas.',
-};
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Service catalog',
+  description: 'Published CERSGIS service areas and capabilities.',
+  path: '/services/catalog',
+});
 
 export default function ServiceCatalogPage() {
   const services = getHomeServices();
 
   return (
-    <ContentPage title="Service catalog">
+    <ContentPage title="Service catalog" parents={[{ label: 'Services', href: '/services' }]} currentPath="/services/catalog">
       <ul className="grid gap-8 md:grid-cols-2">
         {services.map((row) => (
           <li key={row.id} className="border-t border-neutral-200 pt-6">

@@ -4,16 +4,19 @@ import { ContentPage } from '@/components/layout/content-page';
 import { formatDisplayDate, getMaps } from '@/lib/legacy/load';
 import { legacyMediaUrl } from '@/lib/legacy/media';
 
-export const metadata = {
-  title: 'Maps | CERSGIS',
-  description: 'Static land cover maps from CERSGIS.',
-};
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Maps',
+  description: 'Static land cover and thematic maps from CERSGIS.',
+  path: '/maps',
+});
 
 export default function MapsPage() {
   const maps = getMaps();
 
   return (
-    <ContentPage title="Maps">
+    <ContentPage title="Maps" currentPath="/maps">
       <ul className="grid gap-12 lg:grid-cols-2">
         {maps.map((row) => {
           const src = legacyMediaUrl(row.fields.map_image);
@@ -26,7 +29,7 @@ export default function MapsPage() {
               <div className="overflow-hidden bg-neutral-100">
                 <Image
                   src={src}
-                  alt=""
+                  alt={row.fields.title}
                   width={1200}
                   height={900}
                   className="h-auto w-full"

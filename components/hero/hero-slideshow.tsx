@@ -82,7 +82,7 @@ export function HeroSlideshow({ className = '' }: HeroSlideshowProps) {
               </div>
             ) : (
               <div className="absolute -inset-[12%] scale-[1.08] transform-gpu backface-hidden">
-                <Image src={item.src} alt="" fill sizes="100vw" className="object-cover object-center" />
+                <Image src={item.src} alt="" fill sizes="100vw" className="object-cover object-center" aria-hidden />
               </div>
             )}
           </div>

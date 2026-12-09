@@ -5,19 +5,21 @@ import { ContentPage } from '@/components/layout/content-page';
 import { ImpactStats } from '@/components/impact/impact-stats';
 import { PartnerLogos } from '@/components/story/partner-logos';
 import { getTeamMembers } from '@/lib/legacy/load';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'About Us | CERSGIS',
+export const metadata = pageMetadata({
+  title: 'About Us',
   description:
     'The Centre for Remote Sensing and Geographic Information Services at the University of Ghana, Legon.',
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   const story = getAboutStoryText();
   const showTeam = getTeamMembers().length > 0;
 
   return (
-    <ContentPage title="About us">
+    <ContentPage title="About us" currentPath="/about">
       <p className="max-w-3xl text-lg text-neutral-600 md:text-xl">
         Partnering with leading institutions to deliver high-fidelity geospatial intelligence and sustainable
         infrastructure.

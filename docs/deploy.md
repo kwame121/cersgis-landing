@@ -10,7 +10,7 @@
 
 1. Import `kwame121/cersgis-landing`.
 2. Framework: Next.js; install `pnpm install`; build `pnpm build`.
-3. Add domains `cersgis.org` and `www.cersgis.org` when ready.
+3. Add domains `cersgis.org` and `www.cersgis.org` when ready. **Canonical host:** `https://www.cersgis.org` (see `lib/seo.ts`; apex should redirect to www on Vercel).
 
 ## VPS nginx (proxy to Vercel)
 

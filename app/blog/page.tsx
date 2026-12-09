@@ -5,16 +5,19 @@ import { ContentPage } from '@/components/layout/content-page';
 import { formatDisplayDate, getBlogPosts, recordSlug } from '@/lib/legacy/load';
 import { legacyMediaUrl } from '@/lib/legacy/media';
 
-export const metadata = {
-  title: 'News | CERSGIS',
-  description: 'News and updates from CERSGIS.',
-};
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'News',
+  description: 'News and updates from CERSGIS on remote sensing, GIS, and geospatial projects in Ghana.',
+  path: '/blog',
+});
 
 export default function BlogIndexPage() {
   const posts = getBlogPosts();
 
   return (
-    <ContentPage title="News">
+    <ContentPage title="News" currentPath="/blog">
       <ul className="grid gap-10 md:grid-cols-2">
         {posts.map((post) => {
           const slug = recordSlug(post.id, post.fields.title);
@@ -27,7 +30,7 @@ export default function BlogIndexPage() {
                   <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
                     <Image
                       src={image}
-                      alt=""
+                      alt={post.fields.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition duration-300 group-hover:scale-[1.02]"
