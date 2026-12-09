@@ -32,7 +32,7 @@ export function ArticleJsonLd({
       name: 'CERSGIS',
       logo: {
         '@type': 'ImageObject',
-        url: absoluteUrl('/icon.svg').href,
+        url: absoluteUrl('/icon.jpg').href,
       },
     },
   };

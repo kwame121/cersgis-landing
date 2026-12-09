@@ -50,7 +50,7 @@ export function pageMetadata({
         url: img.url.startsWith('http') ? img.url : absoluteUrl(img.url).href,
         alt: img.alt,
       }))
-    : [{ url: absoluteUrl('/icon.svg').href, alt: 'CERSGIS' }];
+    : [{ url: absoluteUrl('/icon.jpg').href, alt: 'CERSGIS' }];
 
   return {
     title,
@@ -100,6 +100,7 @@ export const rootMetadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
   },
   icons: {
-    icon: '/icon.svg',
+    icon: [{ url: '/icon.jpg', type: 'image/jpeg' }],
+    apple: [{ url: '/apple-icon.jpg', type: 'image/jpeg' }],
   },
 };

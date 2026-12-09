@@ -7,7 +7,7 @@ export function OrganizationJsonLd() {
     name: 'Centre for Remote Sensing and Geographic Information Services',
     alternateName: 'CERSGIS',
     url: SITE_URL.href,
-    logo: new URL('/icon.svg', SITE_URL).href,
+    logo: new URL('/icon.jpg', SITE_URL).href,
     email: 'cersgis@ug.edu.gh',
     parentOrganization: {
       '@type': 'EducationalOrganization',
